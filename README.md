@@ -45,3 +45,14 @@ Open `http://localhost:3000`. The browser client defaults to `http://localhost:8
 Use synthetic account data and sample documents. The repository contains mock authentication/data paths and tax screens for demonstration. Live brokerage connectivity, regulatory compliance, and production tenant isolation require independent validation.
 
 [Frontend guide](wealth-platform-user-app/README.md) · [Backend guide](wealth-platform-backend/README.md) · [Janmejay Singh Rathore](https://github.com/JSR2406)
+
+## Engineering review
+
+| Implementation area | Code or documentation |
+| --- | --- |
+| Next.js customer and portfolio interface | [`wealth-platform-user-app`](wealth-platform-user-app) |
+| FastAPI service | [`wealth-platform-backend`](wealth-platform-backend) |
+
+Review onboarding, holdings and goal flows using sample data. Distinguish mock banking integrations from a deployed financial service. [Documentation PR](https://github.com/JSR2406/GCC-WEALTH-INVESTMENT-PLATFORM-/pull/1).
+
+For code review, open a scoped [issue](https://github.com/JSR2406/GCC-WEALTH-INVESTMENT-PLATFORM-/issues) or [pull request](https://github.com/JSR2406/GCC-WEALTH-INVESTMENT-PLATFORM-/pulls) with a reproducible case and the relevant verification result.
