@@ -83,7 +83,6 @@ export default function AccountsPage() {
                 </div>
                 <div className="flex gap-3">
                     <button disabled
-                        disabled
                         className="px-4 py-2 rounded-xl border border-gray-200 font-medium text-gray-700 hover:bg-gray-50 transition-colors flex items-center gap-2 disabled:opacity-50"
                     >
                         Live sync unavailable
