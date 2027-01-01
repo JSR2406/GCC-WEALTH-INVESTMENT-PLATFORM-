@@ -1,6 +1,5 @@
 'use client';
 
-import { useState } from 'react';
 import { useTenant } from '@/components/tenant/TenantProvider';
 import Link from 'next/link';
 
@@ -67,19 +66,12 @@ const accountIcons: Record<string, string> = {
 export default function AccountsPage() {
     const tenant = useTenant();
     const primaryColor = tenant.branding.primary_color;
-    const [isSyncing, setIsSyncing] = useState(false);
 
     const totalBalance = mockAccounts.reduce((sum, acc) => {
-        // Convert to USD for display
+        // Illustrative fixed conversion only; not a live exchange rate
         const usdBalance = acc.currency === 'AED' ? acc.current_balance / 3.67 : acc.current_balance;
         return sum + usdBalance;
     }, 0);
-
-    const handleSync = async () => {
-        setIsSyncing(true);
-        await new Promise(resolve => setTimeout(resolve, 2000));
-        setIsSyncing(false);
-    };
 
     return (
         <div className="space-y-6">
@@ -87,23 +79,20 @@ export default function AccountsPage() {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <h1 className="text-3xl font-bold text-gray-900">Your Accounts</h1>
-                    <p className="text-gray-500 mt-1">{mockAccounts.length} accounts connected</p>
+                    <p className="text-gray-500 mt-1">{mockAccounts.length} sample accounts</p>
                 </div>
                 <div className="flex gap-3">
-                    <button
-                        onClick={handleSync}
-                        disabled={isSyncing}
+                    <button disabled
                         className="px-4 py-2 rounded-xl border border-gray-200 font-medium text-gray-700 hover:bg-gray-50 transition-colors flex items-center gap-2 disabled:opacity-50"
                     >
-                        <span className={isSyncing ? 'animate-spin' : ''}>🔄</span>
-                        {isSyncing ? 'Syncing...' : 'Sync All'}
+                        Live sync unavailable
                     </button>
-                    <button
+                    <button disabled
                         className="px-4 py-2 rounded-xl text-white font-medium transition-all hover:opacity-90 flex items-center gap-2"
                         style={{ backgroundColor: primaryColor }}
                     >
                         <span>+</span>
-                        Add Account
+                        Linking unavailable
                     </button>
                 </div>
             </div>
@@ -120,7 +109,7 @@ export default function AccountsPage() {
                     ${totalBalance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </p>
                 <p className="text-white/60 text-sm mt-2">
-                    Last synced: {new Date().toLocaleString()}
+                    Sample snapshot: 30 Jan 2026 (not live)
                 </p>
             </div>
 
@@ -191,7 +180,7 @@ export default function AccountsPage() {
                 ))}
             </div>
 
-            {/* Add Account Card */}
+            {/* Linking unavailable Card */}
             <button className="w-full bg-white rounded-2xl border-2 border-dashed border-gray-200 p-8 hover:border-gray-300 transition-all text-center group">
                 <div
                     className="w-16 h-16 rounded-full flex items-center justify-center text-3xl mx-auto mb-4 group-hover:scale-110 transition-transform"
@@ -201,7 +190,7 @@ export default function AccountsPage() {
                 </div>
                 <p className="text-gray-600 font-medium">Connect a New Account</p>
                 <p className="text-gray-400 text-sm mt-1">
-                    Link your bank, brokerage, or crypto wallet
+                    Bank, brokerage and wallet linking is disabled in this sample.
                 </p>
             </button>
 

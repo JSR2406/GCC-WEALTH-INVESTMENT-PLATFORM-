@@ -38,6 +38,7 @@ const MOCK_GOALS = [
 
 export async function GET(request: NextRequest) {
     return NextResponse.json({
+        data_mode: "synthetic", live_data: false, freshness: "not_live", as_of: "2026-01-30",
         data: MOCK_GOALS,
         total: MOCK_GOALS.length,
         summary: {

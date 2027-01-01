@@ -28,11 +28,6 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
 
-  // Environment variables to expose to the browser
-  env: {
-    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000',
-  },
-
   // Headers for security
   async headers() {
     return [

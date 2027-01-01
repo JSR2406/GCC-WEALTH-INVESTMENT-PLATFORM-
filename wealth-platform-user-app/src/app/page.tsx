@@ -27,8 +27,8 @@ export default function HomePage() {
             </span>
           </h1>
           <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            Cross-border wealth management for affluent expats in UAE and Saudi Arabia.
-            White-labeled for regional banks.
+            Portfolio interface concept for wealth-management workflows in UAE and Saudi Arabia.
+            Illustrative bank themes only; no affiliation.
           </p>
         </header>
 
@@ -37,7 +37,7 @@ export default function HomePage() {
           {[
             { icon: '🏦', label: 'Multi-Bank' },
             { icon: '📊', label: 'Goal Tracking' },
-            { icon: '🕌', label: 'Sharia Compliant' },
+            { icon: '🕌', label: 'Sample Sharia theme' },
             { icon: '📋', label: 'Tax Reports' },
           ].map((feature) => (
             <div

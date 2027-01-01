@@ -2,6 +2,7 @@
 
 import { useTenant } from '@/components/tenant/TenantProvider';
 import { use } from 'react';
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 
 // Mock goal data
@@ -48,7 +49,8 @@ export default function GoalDetailPage({ params }: { params: Promise<{ tenant: s
     const resolvedParams = use(params);
     const tenant = useTenant();
     const primaryColor = tenant.branding.primary_color;
-    const goal = mockGoalData; // In real app, fetch by resolvedParams.id
+    if (resolvedParams.id !== mockGoalData.id) notFound();
+    const goal = mockGoalData;
 
     const progress = Math.round((goal.current_amount / goal.target_amount) * 100);
     const remaining = goal.target_amount - goal.current_amount;
@@ -175,13 +177,13 @@ export default function GoalDetailPage({ params }: { params: Promise<{ tenant: s
                 </div>
             </div>
 
-            {/* Projections */}
+            {/* Illustrative scenarioss */}
             <div className="bg-white rounded-2xl shadow-sm border p-6">
-                <h2 className="text-lg font-semibold text-gray-900 mb-4">Future Projections</h2>
+                <h2 className="text-lg font-semibold text-gray-900 mb-4">Future Illustrative scenarioss</h2>
                 <p className="text-gray-500 text-sm mb-4">Based on your current trajectory and risk profile</p>
                 <div className="grid grid-cols-3 gap-4">
                     <div className="p-4 rounded-xl bg-green-50 border border-green-100">
-                        <p className="text-green-700 text-sm font-medium">Optimistic</p>
+                        <p className="text-green-700 text-sm font-medium">Sample high</p>
                         <p className="text-2xl font-bold text-green-900 mt-1">
                             ${goal.projection.optimistic.toLocaleString()}
                         </p>
@@ -191,14 +193,14 @@ export default function GoalDetailPage({ params }: { params: Promise<{ tenant: s
                         className="p-4 rounded-xl border-2"
                         style={{ borderColor: primaryColor, backgroundColor: `${primaryColor}05` }}
                     >
-                        <p className="font-medium text-sm" style={{ color: primaryColor }}>Expected</p>
+                        <p className="font-medium text-sm" style={{ color: primaryColor }}>Sample mid</p>
                         <p className="text-2xl font-bold text-gray-900 mt-1">
                             ${goal.projection.expected.toLocaleString()}
                         </p>
                         <p className="text-gray-500 text-xs mt-1">+5% from target</p>
                     </div>
                     <div className="p-4 rounded-xl bg-amber-50 border border-amber-100">
-                        <p className="text-amber-700 text-sm font-medium">Conservative</p>
+                        <p className="text-amber-700 text-sm font-medium">Sample low</p>
                         <p className="text-2xl font-bold text-amber-900 mt-1">
                             ${goal.projection.conservative.toLocaleString()}
                         </p>

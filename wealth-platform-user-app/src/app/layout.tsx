@@ -29,6 +29,9 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body className="antialiased min-h-screen bg-gray-50">
+        <aside role="note" className="bg-amber-100 px-4 py-3 text-center text-sm text-amber-950">
+          Public synthetic sandbox • No bank affiliation or live data • Do not enter real credentials, IDs, documents or balances. No real transactions, tax filings or financial advice.
+        </aside>
         {children}
       </body>
     </html>
