@@ -40,8 +40,7 @@ export default function CreateGoalPage() {
     };
 
     const handleSubmit = async () => {
-        // TODO: API call to create goal
-        console.log('Creating goal:', formData);
+        // Local preview only; no data is saved or sent.
         router.push(`/${tenant.slug}/goals`);
     };
 
@@ -296,8 +295,7 @@ export default function CreateGoalPage() {
                             >
                                 <p className="font-medium">📊 Projection</p>
                                 <p className="mt-1 opacity-80">
-                                    Based on your inputs and a moderate risk profile, you have an estimated
-                                    <strong> 78% probability </strong> of reaching your goal.
+                                    No return forecast or probability is available. This is an unsaved example, not an investment recommendation.
                                 </p>
                             </div>
                         </div>
@@ -330,7 +328,7 @@ export default function CreateGoalPage() {
                             style={{ backgroundColor: primaryColor }}
                         >
                             <span>✓</span>
-                            Create Goal
+                            Finish preview (not saved)
                         </button>
                     )}
                 </div>

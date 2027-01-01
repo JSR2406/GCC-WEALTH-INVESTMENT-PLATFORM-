@@ -116,7 +116,7 @@ export async function resolveTenant(
     if (parts.length > 2) {
       const candidateSlug = parts[0];
       // Only accept if it matches a known mock bank (or valid pattern)
-      if (MOCK_BANKS[candidateSlug]) {
+      if (Object.prototype.hasOwnProperty.call(MOCK_BANKS, candidateSlug)) {
         tenantSlug = candidateSlug;
       }
     }
@@ -125,47 +125,14 @@ export async function resolveTenant(
   // Strategy 2: Path extraction (fallback or explicit path)
   if (!tenantSlug && pathname.startsWith('/')) {
     const pathParts = pathname.split('/').filter(Boolean);
-    if (pathParts.length > 0 && MOCK_BANKS[pathParts[0]]) {
+    if (pathParts.length > 0 && Object.prototype.hasOwnProperty.call(MOCK_BANKS, pathParts[0])) {
       tenantSlug = pathParts[0];
     }
   }
 
-  // Strategy 3: API lookup for custom domains
-  if (!tenantSlug && process.env.NEXT_PUBLIC_API_URL && !hostname.includes('vercel.app')) {
-    try {
-      const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/v1/tenants/resolve?domain=${hostname}`,
-        { cache: 'force-cache', next: { revalidate: 3600 } }
-      );
-
-      if (response.ok) {
-        const data = await response.json();
-        tenantSlug = data.slug;
-      }
-    } catch {
-      // Fallback to mock data
-    }
-  }
-
-  // Return mock config or fetch from API
-  if (tenantSlug && MOCK_BANKS[tenantSlug]) {
+  // The public sandbox is static. Never resolve or forward a host to a real provider.
+  if (tenantSlug && Object.prototype.hasOwnProperty.call(MOCK_BANKS, tenantSlug)) {
     return MOCK_BANKS[tenantSlug];
-  }
-
-  // Try fetching from API
-  if (tenantSlug && process.env.NEXT_PUBLIC_API_URL) {
-    try {
-      const configResponse = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/v1/banks/slug/${tenantSlug}/config`,
-        { cache: 'force-cache', next: { revalidate: 600 } }
-      );
-
-      if (configResponse.ok) {
-        return await configResponse.json();
-      }
-    } catch {
-      // notFound will be called below
-    }
   }
 
   notFound();

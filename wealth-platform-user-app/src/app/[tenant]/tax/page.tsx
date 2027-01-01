@@ -6,7 +6,7 @@ import Link from 'next/link';
 export default function TaxOverviewPage() {
     const tenant = useTenant();
     const primaryColor = tenant.branding.primary_color;
-    const currentYear = new Date().getFullYear();
+    const currentYear = 2026;
 
     const taxReports = [
         {
@@ -14,8 +14,8 @@ export default function TaxOverviewPage() {
             title: 'FATCA Reporting',
             description: 'Foreign Account Tax Compliance Act (US Persons)',
             icon: '🇺🇸',
-            status: 'required',
-            deadline: `April 15, ${currentYear + 1}`,
+            status: 'sample',
+            deadline: "Not evaluated",
             href: `/${tenant.slug}/tax/fatca`
         },
         {
@@ -23,8 +23,8 @@ export default function TaxOverviewPage() {
             title: 'CRS Reporting',
             description: 'Common Reporting Standard (OECD Countries)',
             icon: '🌍',
-            status: 'optional',
-            deadline: 'Automatic',
+            status: 'sample',
+            deadline: 'Not evaluated',
             href: `/${tenant.slug}/tax/crs`
         },
     ];
@@ -36,8 +36,8 @@ export default function TaxOverviewPage() {
             title: 'Zakat Calculator',
             description: 'Islamic alms tax calculation',
             icon: '🕌',
-            status: 'optional',
-            deadline: 'Ramadan',
+            status: 'sample',
+            deadline: 'Not evaluated',
             href: `/${tenant.slug}/tax/zakat`
         });
     }
@@ -47,7 +47,7 @@ export default function TaxOverviewPage() {
             {/* Header */}
             <div>
                 <h1 className="text-3xl font-bold text-gray-900">Tax Reports</h1>
-                <p className="text-gray-500 mt-1">Manage your tax compliance and reporting</p>
+                <p className="text-gray-500 mt-1">Preview sample reporting screens; no tax obligations are assessed</p>
             </div>
 
             {/* Summary Card */}
@@ -64,11 +64,11 @@ export default function TaxOverviewPage() {
                     </div>
                     <div className="flex gap-4">
                         <div className="text-center">
-                            <p className="text-white/70 text-sm">Reports Due</p>
-                            <p className="text-2xl font-bold">1</p>
+                            <p className="text-white/70 text-sm">Sample categories</p>
+                            <p className="text-2xl font-bold">{taxReports.length}</p>
                         </div>
                         <div className="text-center">
-                            <p className="text-white/70 text-sm">Completed</p>
+                            <p className="text-white/70 text-sm">Filings submitted</p>
                             <p className="text-2xl font-bold">0</p>
                         </div>
                     </div>
@@ -96,7 +96,7 @@ export default function TaxOverviewPage() {
                                         : 'bg-gray-100 text-gray-600'
                                     }`}
                             >
-                                {report.status === 'required' ? 'Required' : 'Optional'}
+                                Sample only
                             </span>
                         </div>
 
@@ -105,7 +105,7 @@ export default function TaxOverviewPage() {
 
                         <div className="mt-4 pt-4 border-t flex justify-between items-center">
                             <div>
-                                <p className="text-xs text-gray-400">Deadline</p>
+                                <p className="text-xs text-gray-400">Live deadline</p>
                                 <p className="font-medium text-gray-900">{report.deadline}</p>
                             </div>
                             <span
@@ -131,11 +131,11 @@ export default function TaxOverviewPage() {
                                 <p className="text-sm text-gray-500">Generated: Jan 15, {currentYear}</p>
                             </div>
                         </div>
-                        <button
+                        <button disabled
                             className="px-4 py-2 rounded-lg text-sm font-medium transition-colors hover:opacity-80"
                             style={{ backgroundColor: `${primaryColor}15`, color: primaryColor }}
                         >
-                            Download PDF
+                            Unavailable
                         </button>
                     </div>
                     <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
@@ -146,11 +146,11 @@ export default function TaxOverviewPage() {
                                 <p className="text-sm text-gray-500">Generated: Jan 15, {currentYear}</p>
                             </div>
                         </div>
-                        <button
+                        <button disabled
                             className="px-4 py-2 rounded-lg text-sm font-medium transition-colors hover:opacity-80"
                             style={{ backgroundColor: `${primaryColor}15`, color: primaryColor }}
                         >
-                            Download PDF
+                            Unavailable
                         </button>
                     </div>
                 </div>
@@ -167,7 +167,7 @@ export default function TaxOverviewPage() {
                             residency and citizenship. For specific tax advice, please consult a qualified
                             tax professional.
                         </p>
-                        <button
+                        <button disabled
                             className="mt-3 text-sm font-medium text-amber-900 underline"
                         >
                             Learn more about cross-border taxation →

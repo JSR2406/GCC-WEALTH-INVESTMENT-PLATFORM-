@@ -1,6 +1,7 @@
 'use client';
 
-import { use, useEffect } from 'react';
+import { use } from 'react';
+import { notFound } from 'next/navigation';
 import { useTenant } from '@/components/tenant/TenantProvider';
 import Link from 'next/link';
 
@@ -25,8 +26,8 @@ export default function AccountDetailsPage({ params }: { params: Promise<{ id: s
     const tenant = useTenant();
     const primaryColor = tenant.branding.primary_color;
 
-    // In a real app we'd fetch data based on resolvedParams.id
-    // const resolvedParams = use(params); 
+    const { id } = use(params);
+    if (id !== mockAccountDetails.id) notFound();
 
     return (
         <div className="space-y-6 animate-fade-in">

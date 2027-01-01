@@ -38,15 +38,15 @@ export default function PortfolioDashboard() {
                         Welcome back! 👋
                     </h1>
                     <p className="text-gray-500 mt-1">
-                        Here's your portfolio overview as of today
+                        Fictional portfolio snapshot (sample date: 30 Jan 2026)
                     </p>
                 </div>
-                <button
+                <button disabled
                     className="px-4 py-2 rounded-lg text-white font-medium transition-all hover:opacity-90 flex items-center gap-2"
                     style={{ backgroundColor: primaryColor }}
                 >
                     <span>🔄</span>
-                    Sync Accounts
+                    Live sync unavailable
                 </button>
             </div>
 
@@ -58,7 +58,7 @@ export default function PortfolioDashboard() {
                 }}
             >
                 <p className="text-white/80 text-sm font-medium uppercase tracking-wide">
-                    Total Net Worth
+                    Sample Net Worth
                 </p>
                 <div className="flex items-baseline gap-2 mt-2">
                     <span className="text-5xl font-bold">
@@ -75,7 +75,7 @@ export default function PortfolioDashboard() {
                     </span>
                     <span className="text-white/60 text-sm">
                         {mockPortfolioData.change_percentage >= 0 ? '+' : ''}
-                        ${mockPortfolioData.change_today.toLocaleString()} today
+                        ${mockPortfolioData.change_today.toLocaleString()} sample daily change
                     </span>
                 </div>
             </div>
@@ -86,7 +86,7 @@ export default function PortfolioDashboard() {
                     icon="💰"
                     label="Accounts"
                     value={mockPortfolioData.accounts.length.toString()}
-                    sublabel="Connected"
+                    sublabel="Sample accounts"
                     color={primaryColor}
                 />
                 <StatCard
@@ -98,7 +98,7 @@ export default function PortfolioDashboard() {
                 />
                 <StatCard
                     icon="📈"
-                    label="Avg Return"
+                    label="Illustrative Return"
                     value="12.4%"
                     sublabel="YTD"
                     color={primaryColor}

@@ -14,9 +14,9 @@ A wealth management prototype for GCC banks and their customers. The Next.js app
 | --- | --- |
 | [wealth-platform-user-app](wealth-platform-user-app) | Next.js App Router frontend, tenant themes, and demo API routes |
 | [Tenant routes](wealth-platform-user-app/src/app/%5Btenant%5D) | Portfolio, goals, onboarding, and tax screens |
-| [Frontend API client](wealth-platform-user-app/src/lib/api-client.ts) | API origin configuration and mock fallbacks |
+| [Frontend API client](wealth-platform-user-app/src/lib/api-client.ts) | Disabled service integration boundary |
 | [wealth-platform-backend](wealth-platform-backend) | FastAPI service, SQLAlchemy models, and PostgreSQL configuration |
-| [API entry point](wealth-platform-backend/app/main.py) | FastAPI setup and demo authentication endpoints |
+| [API entry point](wealth-platform-backend/app/main.py) | FastAPI public read-only sample endpoints |
 | [Backend tests](wealth-platform-backend/tests) | Pytest suite, including bank endpoint tests |
 
 ## Run locally
@@ -38,11 +38,15 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. The browser client defaults to `http://localhost:8000/api/v1`. Set `NEXT_PUBLIC_API_URL` in the frontend environment to use a different development API.
+Open `http://localhost:3000`. The browser sample UI uses only local fixtures; it does not connect to the FastAPI service or any provider. The sample backend can be explored separately at localhost:8000/docs.
 
 ## Demo limits
 
-Use synthetic account data and sample documents. The repository contains mock authentication/data paths and tax screens for demonstration. Live brokerage connectivity, regulatory compliance, and production tenant isolation require independent validation.
+This release is a public, read-only synthetic sandbox, not a financial service. Bank names illustrate theme examples without affiliation. The actual mounted FastAPI and Next.js API surfaces accept no writes, credentials or payments. No private accounts, sessions, documents or user-specific data are present. Static sample snapshots are not current market values; the displayed returns and scenarios are illustrations, not forecasts. Goal inputs are local-only and discarded when leaving the preview. No real tax, KYC, investment or trading activity is supported.
+
+Unwired backend modules are retained as engineering drafts and must not be mounted as-is: real identity verification, strict tenant/owner authorization, encryption/key and session handling, audit trails, privacy and regulatory review, provider verification, load/soak and recovery testing are all release blockers. Public identical fixtures across themes cannot constitute evidence of real tenant isolation.
+
+Run backend contract checks from the backend folder: `python -m pytest` (no DB/provider). Run the frontend build via `npm ci && npm run build`; then start the app locally and run `node tests/sandbox-smoke.mjs` from the frontend folder. The smoke test requires only localhost, never a real bank/provider.
 
 [Frontend guide](wealth-platform-user-app/README.md) · [Backend guide](wealth-platform-backend/README.md) · [Janmejay Singh Rathore](https://github.com/JSR2406)
 

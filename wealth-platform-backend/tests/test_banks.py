@@ -1,81 +1,32 @@
-"""
-Bank API Tests
-"""
-
+"""Contract tests for public, read-only sample endpoints."""
 import pytest
-from httpx import AsyncClient
 
+@pytest.mark.parametrize("path", ["/", "/health", "/api/v1/banks", "/api/v1/banks/fab", "/api/v1/portfolio/summary", "/api/v1/goals", "/api/v1/tax/reports", "/api/v1/analytics/overview"])
+def test_sample_contract(client, path):
+    response = client.get(path)
+    assert response.status_code == 200
+    assert response.json()["data_mode"] == "synthetic"
+    assert response.json()["live_data"] is False
+    assert response.json()["freshness"] == "not_live"
+    assert response.headers["cache-control"] == "no-store"
 
-class TestBankRegistration:
-    """Tests for bank registration endpoint."""
-    
-    @pytest.mark.asyncio
-    async def test_register_bank_success(
-        self, client: AsyncClient, sample_bank_data, sample_admin_data
-    ):
-        """Test successful bank registration."""
-        response = await client.post(
-            "/api/v1/banks/register",
-            json={**sample_bank_data, **sample_admin_data}
-        )
-        
-        assert response.status_code == 201
-        data = response.json()
-        assert data["slug"] == "test-bank"
-        assert data["status"] == "pending"
-        assert "api_key" in data
-    
-    @pytest.mark.asyncio
-    async def test_register_bank_duplicate_slug(
-        self, client: AsyncClient, sample_bank_data, sample_admin_data
-    ):
-        """Test duplicate slug rejection."""
-        # First registration
-        await client.post(
-            "/api/v1/banks/register",
-            json={**sample_bank_data, **sample_admin_data}
-        )
-        
-        # Second registration with same slug
-        response = await client.post(
-            "/api/v1/banks/register",
-            json={**sample_bank_data, **sample_admin_data}
-        )
-        
-        assert response.status_code == 409
-    
-    @pytest.mark.asyncio
-    async def test_register_bank_invalid_country(
-        self, client: AsyncClient, sample_bank_data, sample_admin_data
-    ):
-        """Test invalid country rejection."""
-        sample_bank_data["country"] = "US"
-        
-        response = await client.post(
-            "/api/v1/banks/register",
-            json={**sample_bank_data, **sample_admin_data}
-        )
-        
-        assert response.status_code == 422
+@pytest.mark.parametrize("method,path", [("post","/api/v1/auth/login"),("post","/api/v1/auth/refresh"),("post","/api/v1/auth/logout"),("post","/api/v1/banks/register"),("post","/api/v1/fees/charge"),("post","/api/v1/goals"),("post","/api/v1/documents/upload"),("put","/api/v1/users/example/tax-info"),("delete","/api/v1/goals/example"),("patch","/api/v1/users/example")])
+def test_no_writes(client, method, path):
+    r = client.request(method, path, json={"refresh_token":"arbitrary"})
+    assert r.status_code == 403
+    assert r.json()["code"] == "SANDBOX_READ_ONLY"
+    assert "token" not in r.json()
 
+def test_no_private_profile(client):
+    assert client.get("/api/v1/auth/me", headers={"Authorization":"Bearer synthetic"}).status_code == 403
 
-class TestHealthCheck:
-    """Tests for health check endpoints."""
-    
-    @pytest.mark.asyncio
-    async def test_health_check(self, client: AsyncClient):
-        """Test health endpoint."""
-        response = await client.get("/health")
-        
-        assert response.status_code == 200
-        data = response.json()
-        assert data["status"] == "healthy"
-    
-    @pytest.mark.asyncio
-    async def test_root_endpoint(self, client: AsyncClient):
-        """Test root endpoint."""
-        response = await client.get("/")
-        
-        assert response.status_code == 200
-        data = response.json()
-        assert "GCC Wealth" in data["app"]
+def test_unknown_bank(client):
+    assert client.get("/api/v1/banks/not-a-bank").status_code == 404
+
+def test_public_samples_are_not_personal_accounts(client):
+    path = "/api/v1/portfolio/summary"
+    responses = [client.get(path, headers={"X-Bank-Tenant":t,"Authorization":f"Bearer {t}"}).json() for t in ("fab","hsbc")]
+    assert responses[0] == responses[1]
+    data = responses[0]
+    assert all(a["currency"] == data["currency"] for a in data["accounts"])
+    assert sum(a["balance"] for a in data["accounts"]) == data["total_aum"]

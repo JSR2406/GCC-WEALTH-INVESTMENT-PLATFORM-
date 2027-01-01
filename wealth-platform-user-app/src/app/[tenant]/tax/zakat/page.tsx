@@ -53,7 +53,7 @@ export default function ZakatCalculatorPage() {
                 <div className="text-5xl mb-4">🕌</div>
                 <h1 className="text-3xl font-bold text-gray-900">Zakat Calculator</h1>
                 <p className="text-gray-500 mt-2">
-                    Calculate your Zakat obligation for Hijri Year {mockZakatData.hijri_year}
+                    Illustrate arithmetic for a fictional scenario in Hijri Year {mockZakatData.hijri_year}
                 </p>
             </div>
 
@@ -63,8 +63,8 @@ export default function ZakatCalculatorPage() {
                 style={{ backgroundColor: `${primaryColor}10` }}
             >
                 <p className="text-sm" style={{ color: primaryColor }}>
-                    <strong>Nisab Threshold:</strong> ${mockZakatData.nisab_threshold.toLocaleString()}
-                    (based on 85 grams of gold at ${mockZakatData.nisab_gold_price}/oz)
+                    <strong>Illustrative fixed threshold:</strong> ${mockZakatData.nisab_threshold.toLocaleString()}
+                    (sample gold price: ${mockZakatData.nisab_gold_price}/oz)
                 </p>
             </div>
 
@@ -167,18 +167,18 @@ export default function ZakatCalculatorPage() {
                 <div className="mt-6 pt-6 border-t border-white/20">
                     {nisabMet ? (
                         <>
-                            <p className="text-white/70 text-sm uppercase tracking-wide">Zakat Due (2.5%)</p>
+                            <p className="text-white/70 text-sm uppercase tracking-wide">Illustrative amount (2.5%)</p>
                             <p className="text-5xl font-bold mt-2">${zakatDue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
                             <p className="mt-4 text-white/60 text-sm">
-                                Your wealth exceeds the Nisab threshold. Zakat is obligatory.
+                                The fictional net amount exceeds the fixed sample threshold. No obligation is determined.
                             </p>
                         </>
                     ) : (
                         <>
-                            <p className="text-2xl font-bold">Zakat Not Obligatory</p>
+                            <p className="text-2xl font-bold">Below sample threshold</p>
                             <p className="mt-2 text-white/60">
-                                Your net zakatable wealth is below the Nisab threshold of ${mockZakatData.nisab_threshold.toLocaleString()}.
-                                However, you may still give voluntary charity (Sadaqah).
+                                The sample net amount is below the fixed threshold of ${mockZakatData.nisab_threshold.toLocaleString()}.
+                                This is not a determination of religious or financial obligations.
                             </p>
                         </>
                     )}
@@ -188,17 +188,17 @@ export default function ZakatCalculatorPage() {
             {/* Actions */}
             {nisabMet && (
                 <div className="flex flex-col sm:flex-row gap-4">
-                    <button
+                    <button disabled
                         className="flex-1 px-6 py-4 rounded-xl text-white font-medium transition-all hover:opacity-90"
                         style={{ backgroundColor: primaryColor }}
                     >
-                        📄 Download Zakat Certificate
+                        📄 Certificate unavailable
                     </button>
-                    <button
+                    <button disabled
                         className="flex-1 px-6 py-4 rounded-xl border-2 font-medium transition-all hover:bg-gray-50"
                         style={{ borderColor: primaryColor, color: primaryColor }}
                     >
-                        💳 Pay Zakat Online
+                        💳 Payments unavailable
                     </button>
                 </div>
             )}
@@ -209,11 +209,8 @@ export default function ZakatCalculatorPage() {
                     <span>📚</span> About Zakat
                 </h3>
                 <ul className="mt-3 space-y-2 text-green-800 text-sm">
-                    <li>• Zakat is 2.5% of wealth held for one lunar year above the Nisab threshold</li>
-                    <li>• The Nisab is equivalent to 85 grams of gold or 595 grams of silver</li>
-                    <li>• Personal items, primary residence, and debts are not zakatable</li>
-                    <li>• Zakat purifies wealth and helps those in need</li>
-                    <li>• For specific rulings, consult a qualified Islamic scholar</li>
+                    <li>This screen demonstrates arithmetic with fictional numbers and a fixed illustrative threshold, not current gold prices.</li>
+                    <li>No certificate or payment is generated. Seek qualified guidance for actual obligations.</li>
                 </ul>
             </div>
         </div>
