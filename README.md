@@ -60,3 +60,11 @@ Run backend contract checks from the backend folder: `python -m pytest` (no DB/p
 Review onboarding, holdings and goal flows using sample data. Distinguish mock banking integrations from a deployed financial service. [Documentation PR](https://github.com/JSR2406/GCC-WEALTH-INVESTMENT-PLATFORM-/pull/1).
 
 For code review, open a scoped [issue](https://github.com/JSR2406/GCC-WEALTH-INVESTMENT-PLATFORM-/issues) or [pull request](https://github.com/JSR2406/GCC-WEALTH-INVESTMENT-PLATFORM-/pulls) with a reproducible case and the relevant verification result.
+
+## January 2, 2027 reviewer QA update
+
+The mounted sample API and UI are deterministic fictional fixtures, not banking, a trading agent or genuine financial advice. No model, RAG, MCP, A2A or provider integration is required to review this design. Real identity and tenant isolation, genuine verified provider/account data and regulatory review remain blocked; never enable live transactions based on a synthetic test.
+
+Draft #2 had no exact-head hosted CI. The new reviewer-only workflow installs the intentionally minimal `wealth-platform-backend/requirements-reviewer.txt` profile, checks dependency consistency and the existing 21 API contracts, then independently performs the locked frontend install, explicit strict type check, build, local 19-case smoke and advisory check. Because the original Next configuration bypasses type checking, the workflow invokes `tsc --noEmit` separately. It starts the compiled standalone frontend on localhost only, performs no real bank/provider/DB access, and kills the process at job end. No keys are injected. First hosted result is pending; prior local results are historical.
+
+Local safe checks: from the backend folder use `python -m venv .reviewer-venv`, activate the isolated environment, `python -m pip install -r requirements-reviewer.txt`, then `python -m pytest -q tests/test_banks.py`. The full legacy requirements and database launcher are not needed for this read-only exercise. Frontend: `npm ci --ignore-scripts && npx --no-install tsc --noEmit && npm run build`; run the standalone build with `HOSTNAME=127.0.0.1 PORT=3000 node .next/standalone/server.js` (set environment variables in your shell on Windows), then `node tests/sandbox-smoke.mjs` in another local terminal. Stop the server afterward.
